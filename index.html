@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B-Cell Lymphomas B細胞淋巴瘤 — NCCN v4.2026 臨床速查手冊</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e3a8a;
+      --primary-light: #e0e7ff;
+      --accent: #2563eb;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --ok-bg: #f0fdf4;
+      --ok-border: #22c55e;
+      --ok-text: #166534;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+      --info-text: #1e40af;
+      --purple-bg: #f5f3ff;
+      --purple-border: #8b5cf6;
+      --purple-text: #5b21b6;
+      --badge-bg: #e2e8f0;
+      --badge-text: #334155;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --sidebar-w: 288px;
+      --topbar-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-light: #1e3a5f;
+      --accent: #3b82f6;
+      --danger-bg: #2c1215;
+      --danger-border: #f87171;
+      --danger-text: #fca5a5;
+      --warn-bg: #2b200a;
+      --warn-border: #fbbf24;
+      --warn-text: #fde68a;
+      --ok-bg: #0b2619;
+      --ok-border: #4ade80;
+      --ok-text: #86efac;
+      --info-bg: #0f213d;
+      --info-border: #60a5fa;
+      --info-text: #93c5fd;
+      --purple-bg: #22163b;
+      --purple-border: #a78bfa;
+      --purple-text: #ddd6fe;
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .brand .ver {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .search-wrap {
+      flex: 1;
+      max-width: 460px;
+      margin-left: auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 36px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      font-size: 15px;
+    }
+    .search-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px 12px 36px;
+      z-index: 90;
+      transition: transform .25s ease;
+    }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 10px 6px;
+    }
+    .nav-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-code {
+      font-size: 10.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 1px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 85;
+    }
+    .overlay.open { display: block; }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      margin-top: var(--topbar-h);
+      padding: 28px 32px 84px;
+      max-width: 1160px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 26px 28px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+    .hero p { margin: 0; opacity: 0.93; font-size: 14px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Quick Jump Chips */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Sections */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
+    }
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .sec-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .sec-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 20px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h4 {
+      font-size: 14.5px;
+      margin: 14px 0 6px;
+      color: var(--primary);
+    }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .callout.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .callout.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple-text); }
+    .callout strong { display: inline-block; margin-bottom: 2px; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .b-pref { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .b-cat1 { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+    .b-cat2b { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .b-new { background: var(--purple-bg); color: var(--purple-text); border: 1px solid var(--purple-border); }
+    .b-warn { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+    .b-gray { background: var(--badge-bg); color: var(--badge-text); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--primary); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 12px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 12px 0; }
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .box h4 { margin-top: 0; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all .15s;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Calculators */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+    .calc-field {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .calc-field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13px; color: var(--text-muted); }
+    .calc-field select, .calc-field input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .check-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin: 10px 0; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .check-item input { margin-top: 3px; cursor: pointer; }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .res-card {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .res-card.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .res-card.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .res-card.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .res-title { font-size: 12px; font-weight: 700; opacity: 0.85; }
+    .res-val { font-size: 20px; font-weight: 800; margin: 2px 0; }
+    .res-desc { font-size: 12.5px; }
+
+    /* Highlight & Top Button */
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .top-btn {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 95;
+    }
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .menu-btn { display: inline-block; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 20px 16px 72px; }
+      .brand .ver { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="開啟目錄">☰</button>
+    <div class="brand">
+      <span>🩸 B-Cell Lymphomas 臨床速查</span>
+      <span class="ver">NCCN v4.2026</span>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="即時搜尋：藥物、基因、IHC、亞型、處方… (按 / 聚焦)" />
+      <button class="search-clear" id="searchClear" title="清除搜尋">✕</button>
+    </div>
+    <span class="search-count" id="searchCount"></span>
+    <button class="theme-btn" id="themeBtn">🌙 深色</button>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="nav-group-title">總覽與工具</div>
+    <a class="nav-link active" href="#sec-updates"><span>2026 版本更新亮點</span><span class="nav-code">v1–4.26</span></a>
+    <a class="nav-link" href="#sec-diag"><span>診斷、分類與分期</span><span class="nav-code">DIAG/ST</span></a>
+    <a class="nav-link" href="#sec-calc"><span>互動預後評分計算機</span><span class="nav-code">CALC</span></a>
+
+    <div class="nav-group-title">惰性 B 細胞淋巴瘤</div>
+    <a class="nav-link" href="#sec-fl"><span>濾泡性淋巴瘤 (FL)</span><span class="nav-code">FOLL</span></a>
+    <a class="nav-link" href="#sec-mzl"><span>邊緣區淋巴瘤 (MZL)</span><span class="nav-code">MZL</span></a>
+    <a class="nav-link" href="#sec-mcl"><span>被套細胞淋巴瘤 (MCL)</span><span class="nav-code">MANT</span></a>
+
+    <div class="nav-group-title">侵襲性 B 細胞淋巴瘤</div>
+    <a class="nav-link" href="#sec-dlbcl"><span>瀰漫性大B細胞 (DLBCL)</span><span class="nav-code">BCEL</span></a>
+    <a class="nav-link" href="#sec-pmbl"><span>原發縱膈腔大B (PMBL)</span><span class="nav-code">PMBL</span></a>
+    <a class="nav-link" href="#sec-htbcel"><span>惰性轉化 (HTBCEL)</span><span class="nav-code">HTBCEL</span></a>
+    <a class="nav-link" href="#sec-hgbl"><span>高度惡性B細胞 (HGBL)</span><span class="nav-code">HGBL</span></a>
+    <a class="nav-link" href="#sec-bl"><span>柏基特氏淋巴瘤 (BL)</span><span class="nav-code">BURK</span></a>
+
+    <div class="nav-group-title">特殊族群與其他亞型</div>
+    <a class="nav-link" href="#sec-hiv"><span>HIV 相關 B 細胞淋巴瘤</span><span class="nav-code">HIVLYM</span></a>
+    <a class="nav-link" href="#sec-ll"><span>淋巴母細胞淋巴瘤 (LL)</span><span class="nav-code">BLAST</span></a>
+    <a class="nav-link" href="#sec-ptld"><span>移植後淋巴增生 (PTLD)</span><span class="nav-code">PTLD</span></a>
+
+    <div class="nav-group-title">通用原則與附錄</div>
+    <a class="nav-link" href="#sec-ihc"><span>免疫表型與分子鑑別</span><span class="nav-code">NHODG-A</span></a>
+    <a class="nav-link" href="#sec-supp"><span>支持性照護與併發症</span><span class="nav-code">NHODG-B</span></a>
+    <a class="nav-link" href="#sec-lugano"><span>Lugano 療效評估標準</span><span class="nav-code">NHODG-C</span></a>
+    <a class="nav-link" href="#sec-rt"><span>放射治療原則 (ISRT)</span><span class="nav-code">NHODG-D</span></a>
+    <a class="nav-link" href="#sec-abbr"><span>常見縮寫對照表</span><span class="nav-code">ABBR</span></a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="contentRoot">
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>B-Cell Lymphomas B細胞淋巴瘤臨床速查手冊</h1>
+      <p>依據 NCCN Clinical Practice Guidelines in Oncology: B-Cell Lymphomas, Version 4.2026 (2026年5月20日) 翻譯與重點整理，提供章節快速跳轉、全站即時搜尋與臨床預後計算機。</p>
+      <div class="hero-meta">
+        <span class="hero-pill">📘 NCCN v4.2026 (05/20/2026)</span>
+        <span class="hero-pill">🔬 涵蓋 11 大 B 細胞淋巴瘤亞型</span>
+        <span class="hero-pill">🧮 內建 IPI / NCCN-IPI / CNS-IPI / FLIPI / GELF 計算機</span>
+        <span class="hero-pill">⚠️ 僅供醫療專業人員參考</span>
+      </div>
+    </div>
+
+    <!-- Quick Jump Chips -->
+    <div class="quick-bar">
+      <a class="chip" href="#sec-updates">🆕 2026 改版重點</a>
+      <a class="chip" href="#sec-calc">🧮 預後計算機</a>
+      <a class="chip" href="#sec-fl">FL 濾泡性</a>
+      <a class="chip" href="#sec-mzl">MZL 邊緣區</a>
+      <a class="chip" href="#sec-mcl">MCL 被套細胞</a>
+      <a class="chip" href="#sec-dlbcl">DLBCL 瀰漫大B</a>
+      <a class="chip" href="#sec-pmbl">PMBL 縱膈腔</a>
+      <a class="chip" href="#sec-hgbl">HGBL 高度惡性</a>
+      <a class="chip" href="#sec-bl">BL 柏基特氏</a>
+      <a class="chip" href="#sec-ptld">PTLD 移植後</a>
+      <a class="chip" href="#sec-supp">🛡️ TLS / HBV / HD-MTX</a>
+      <a class="chip" href="#sec-lugano">📊 Lugano 5-PS</a>
+    </div>
+
+    <!-- 1. 2026 Updates -->
+    <section class="card" id="sec-updates">
+      <div class="sec-header">
+        <h2>1. 2026 年度版本重大更新亮點 (v1.2026 – v4.2026)</h2>
+        <div class="sec-tags"><span class="code-tag">UPDATES</span><span class="badge b-new">最新 v4.2026</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🆕 Version 4.2026 (2026/05/20)</h4>
+          <ul>
+            <li><strong>MCL 三線及後續治療 (MANT-A 2/5)</strong>：新增 <span class="badge b-new">Sonrotoclax</span>（新一代 BCL2 抑制劑，適用於先前接受 ≥2 線全身性治療且包含 BTKi 者，Category 2A）。</li>
+          </ul>
+          <h4>🆕 Version 3.2026</h4>
+          <ul>
+            <li><strong>FL 二線年長虛弱與三線以上 (FOLL-B)</strong>：因 2026 年 3 月 FDA 撤回上市（SYMPHONY-1 次發性惡性腫瘤風險），<strong>全面移除 Tazemetostat</strong>（不論 EZH2 突變狀態）。</li>
+          </ul>
+          <h4>🆕 Version 2.2026</h4>
+          <ul>
+            <li><strong>Mosunetuzumab-axgb</strong>：跨 FL、MCL、DLBCL 全面更新為 <strong>(IV 或 SC 皮下注射)</strong>，注意劑型與給藥方式不同。</li>
+            <li><strong>DLBCL 二線非 CAR-T / 非移植 (BCEL-C)</strong>：新增 <strong>Glofitamab + Polatuzumab vedotin</strong>（Preferred，Category 2B）。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🆕 Version 1.2026 關鍵變革</h4>
+          <ul>
+            <li><strong>全指引術語更新</strong>：移除 Karyotype；NGS panel 改稱 <strong>Multigene panel testing (MGPT)</strong>；T-cell engager 改稱 <strong>T-cell mediated therapy</strong>；CAR-T 毒性導向專門毒性指引。</li>
+            <li><strong>FL</strong>：PET/CT 優先於全身性治療前；骨髓切片改為 Useful；移除 2L HDT/ASCR；2L Preferred 新增 <strong>R² + Epcoritamab (Cat 1)</strong>，<strong>R² + Tafasitamab</strong> 升格為 <strong>Cat 1</strong>。</li>
+            <li><strong>MZL</strong>：SPEP+SIFE / Ig 定量改為 <strong>Essential</strong>；2L 移除 Ibrutinib 與 ASCT；3L Preferred 新增 <strong>Liso-cel</strong>；ALC &gt;25,000/mcL 需分次給予 Rituximab。</li>
+            <li><strong>MCL</strong>：<strong>EA4151 MRD 分層鞏固</strong>（CR 且 uMRD6 免除 ASCT，僅維持治療）；TRIANGLE 改用替代 cBTKi (Acala/Zanu) 升格為 2A；移除 HyperCVAD；1L 溫和治療 Preferred 新增 <strong>Acalabrutinib + BR → R maint (ECHO)</strong> 與 <strong>Acalabrutinib + R</strong>；R/R 依 cBTKi 暴露與復發時間 (&gt;24m vs &lt;24m) 分流。</li>
+            <li><strong>DLBCL</strong>：2L Preferred 新增 <strong>GEMOX + Pola + R (POLARGO, 2A)</strong>；明確區分 CAR-T <strong>Holding (採集前)</strong> 與 <strong>Bridging (採集後)</strong>（Bendamustine 延至採集後）；PC-DLBCL leg type 1L 改為 <strong>Pola-R-CHP</strong>；DLBCL/HGBL CR 後鞏固 RT 降至 <strong>20 Gy</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Diagnosis, Classification & Staging -->
+    <section class="card" id="sec-diag">
+      <div class="sec-header">
+        <h2>2. 診斷原則、分類對照 (ICC vs WHO5) 與分期</h2>
+        <div class="sec-tags"><span class="code-tag">DIAG-1</span><span class="code-tag">ST-1 to ST-5</span></div>
+      </div>
+
+      <h3>切片與病理診斷原則 (DIAG-1)</h3>
+      <div class="callout warn">
+        <strong>核心原則：</strong>首選 <strong>切除性或切開性切片 (Excisional / Incisional biopsy)</strong>。<strong>單獨細針抽吸 (FNA alone) 絕對不足以作為初次診斷！</strong>若病灶位置不適合手術切片，可接受多次粗針切片 (Core needle biopsy) 搭配 FNA 及完整輔助檢測（IHC、流式細胞儀、Ig 基因重排、FISH、MGPT）。所有玻片及至少 1 塊石蠟包埋組織應由血液病理專科醫師覆核。
+      </div>
+
+      <h3>ICC (2022) 與 WHO 第 5 版 (2024) 主要分類差異 (ST-1, ST-2)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ICC 2022 名稱</th><th>WHO5 2024 名稱</th><th>臨床處置重點</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Follicular lymphoma, grade 1–2, 3A</td><td>Classic follicular lymphoma (cFL)</td><td>標準 FL 處置 (FOLL)</td></tr>
+            <tr><td>Follicular lymphoma, grade 3B</td><td>Follicular large B-cell lymphoma (FLBCL)</td><td><strong>比照 DLBCL 治療</strong></td></tr>
+            <tr><td>BCL2-R-negative, CD23+ follicle center lymphoma</td><td>Follicular lymphoma with unusual cytologic/growth features</td><td>多位於骨盆/腹股溝 (STAT6, 1p36 del)，比照 cFL</td></tr>
+            <tr><td>HGBL with MYC and BCL6 rearrangements (暫定)</td><td><em>已移除（歸類為 DLBCL-NOS 或 HGBL-NOS）</em></td><td><strong>比照 DLBCL 處置</strong></td></tr>
+            <tr><td>Large B-cell lymphoma with 11q aberration</td><td>High-grade B-cell lymphoma with 11q aberrations</td><td>類似 Burkitt 但無 MYC 重排，<strong>比照 BL 治療</strong></td></tr>
+            <tr><td>Primary DLBCL of CNS / Primary DLBCL of testis</td><td>Primary large B-cell lymphoma of immune-privileged sites</td><td>睪丸淋巴瘤需加做<strong>陰囊放療 + CNS 預防</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Lugano 改良 Ann Arbor 分期系統 (ST-3)</h3>
+      <div class="grid-2">
+        <div class="box">
+          <h4>局限期 (Limited Stage)</h4>
+          <ul>
+            <li><strong>Stage I</strong>：單一淋巴結區域，或單一結外器官 (IE) 無淋巴結侵犯。</li>
+            <li><strong>Stage II</strong>：橫膈膜同側 ≥2 個淋巴結區域；或單一結外病灶伴隨區域淋巴結侵犯 (IIE)。</li>
+            <li><strong>Stage II bulky</strong>：Stage II 合併大腫塊（DLBCL 定義通常 ≥7.5 cm 或 ≥10 cm；FL/GELF 為 ≥7 cm）。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>進展期 (Advanced Stage)</h4>
+          <ul>
+            <li><strong>Stage III</strong>：橫膈膜兩側淋巴結侵犯；或橫膈膜上淋巴結合併脾臟侵犯。</li>
+            <li><strong>Stage IV</strong>：非連續性之額外結外器官侵犯（如骨髓、肝臟、肺部多發病灶等）。</li>
+            <li><strong>重要備註</strong>：已移除 A/B 症狀標記；扁桃腺、Waldeyer 氏環與脾臟視為淋巴結組織；FDG 親和性亞型以 PET/CT 分期，非親和性（如 CLL/SLL、多數 MZL）以 CT 分期。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Calculators -->
+    <section class="card" id="sec-calc">
+      <div class="sec-header">
+        <h2>3. 互動式臨床預後評分計算機</h2>
+        <div class="sec-tags"><span class="code-tag">BCEL-A</span><span class="code-tag">FOLL-A</span><span class="code-tag">NHODG-C</span></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="calc-dlbcl">DLBCL (IPI / NCCN-IPI / smIPI / CNS-IPI)</button>
+        <button class="tab-btn" data-tab="calc-fl">FL (FLIPI-1 &amp; GELF 治療適應症)</button>
+        <button class="tab-btn" data-tab="calc-deauville">Lugano 5-PS (Deauville) 速查</button>
+      </div>
+
+      <!-- DLBCL Calculator -->
+      <div class="tab-panel active" id="calc-dlbcl">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="dl-age">年齡 (Age)</label>
+            <select id="dl-age">
+              <option value="0">≤ 40 歲</option>
+              <option value="1">41 – 60 歲</option>
+              <option value="2">61 – 74 歲</option>
+              <option value="3">≥ 75 歲</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="dl-ldh">血清 LDH 倍數 (vs ULN)</label>
+            <select id="dl-ldh">
+              <option value="0">正常 (≤ 1× ULN)</option>
+              <option value="1">輕中度升高 (&gt;1 – 3× ULN)</option>
+              <option value="2">顯著升高 (&gt;3× ULN)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="dl-ps">體能狀態 (ECOG PS)</label>
+            <select id="dl-ps">
+              <option value="0">0 – 1</option>
+              <option value="1">2 – 4</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="dl-stage">Ann Arbor 分期</label>
+            <select id="dl-stage">
+              <option value="1">Stage I / IE</option>
+              <option value="2">Stage II / IIE</option>
+              <option value="3">Stage III – IV</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="dl-en">結外侵犯部位數 (Extranodal)</label>
+            <select id="dl-en">
+              <option value="0">0 – 1 處</option>
+              <option value="1">&gt; 1 處 (≥2 處)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="dl-high-en">高風險結外 (BM/CNS/肝腸/肺)</label>
+            <select id="dl-high-en">
+              <option value="0">無</option>
+              <option value="1">有 (NCCN-IPI +1)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="dl-ka">腎臟或腎上腺侵犯</label>
+            <select id="dl-ka">
+              <option value="0">無</option>
+              <option value="1">有 (CNS-IPI +1 / 高風險)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="dl-site">獨立 CNS 高風險部位</label>
+            <select id="dl-site">
+              <option value="0">無</option>
+              <option value="1">睪丸 / 腿型 PC-DLBCL / Stage IE 乳房</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calc-results" id="dl-results"></div>
+      </div>
+
+      <!-- FL Calculator -->
+      <div class="tab-panel" id="calc-fl">
+        <h4>FLIPI-1 預後指標（勾選符合項目）</h4>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" class="flipi-cb" /><span>年齡 ≥ 60 歲</span></label>
+          <label class="check-item"><input type="checkbox" class="flipi-cb" /><span>Ann Arbor Stage III – IV</span></label>
+          <label class="check-item"><input type="checkbox" class="flipi-cb" /><span>血紅素 Hb &lt; 12 g/dL</span></label>
+          <label class="check-item"><input type="checkbox" class="flipi-cb" /><span>血清 LDH &gt; 正常上限 (ULN)</span></label>
+          <label class="check-item"><input type="checkbox" class="flipi-cb" /><span>淋巴結侵犯區域 ≥ 5 處</span></label>
+        </div>
+
+        <h4>GELF 治療適應症檢核（符合任一項即屬高腫瘤負荷，建議啟動全身性治療）</h4>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" class="gelf-cb" /><span>≥ 3 處淋巴結區域直徑 ≥ 3 cm</span></label>
+          <label class="check-item"><input type="checkbox" class="gelf-cb" /><span>任一淋巴結或結外腫塊 ≥ 7 cm</span></label>
+          <label class="check-item"><input type="checkbox" class="gelf-cb" /><span>出現 B 症狀（發燒、盜汗、體重減輕）</span></label>
+          <label class="check-item"><input type="checkbox" class="gelf-cb" /><span>脾臟腫大 (Splenomegaly)</span></label>
+          <label class="check-item"><input type="checkbox" class="gelf-cb" /><span>肋膜積液或腹水</span></label>
+          <label class="check-item"><input type="checkbox" class="gelf-cb" /><span>血球低下 (WBC &lt;1.0×10⁹/L 或 Plt &lt;100×10⁹/L)</span></label>
+          <label class="check-item"><input type="checkbox" class="gelf-cb" /><span>白血病表現（惡性細胞 &gt;5.0×10⁹/L）</span></label>
+        </div>
+        <div class="calc-results" id="fl-results"></div>
+      </div>
+
+      <!-- Deauville Quick Ref -->
+      <div class="tab-panel" id="calc-deauville">
+        <div class="calc-field" style="max-width:420px;margin-bottom:12px;">
+          <label for="dv-score">選擇 PET 5-Point Scale (Deauville Score)</label>
+          <select id="dv-score">
+            <option value="1">1 分 — 無高於背景之攝取</option>
+            <option value="2">2 分 — 攝取 ≤ 縱膈腔血池 (Mediastinum)</option>
+            <option value="3">3 分 — 攝取 &gt; 縱膈腔，但 ≤ 肝臟 (Liver)</option>
+            <option value="4">4 分 — 攝取中度高於肝臟</option>
+            <option value="5">5 分 — 攝取顯著高於肝臟 及/或 出現新病灶</option>
+            <option value="X">X — 新出現之攝取區域但不太可能與淋巴瘤相關</option>
+          </select>
+        </div>
+        <div class="calc-results" id="dv-results"></div>
+      </div>
+    </section>
+
+    <!-- 4. Follicular Lymphoma -->
+    <section class="card" id="sec-fl">
+      <div class="sec-header">
+        <h2>4. 濾泡性淋巴瘤 Follicular Lymphoma (FL)</h2>
+        <div class="sec-tags"><span class="code-tag">FOLL-1 to 6</span><span class="code-tag">FOLL-A / B</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>診斷與免疫表型</h4>
+          <ul>
+            <li><strong>典型表型</strong>：CD10+, BCL2+, CD20+, BCL6+, CD23+/-, CD43-, CD5-。約 90% 帶 <strong>t(14;18)</strong>。</li>
+            <li><strong>MGPT 常見突變</strong>：CREBBP, EZH2, MAP2K1, TNFRSF14, STAT6。</li>
+            <li><strong>檢查更新 (2026)</strong>：若計畫全身性治療，首選 PET/CT；骨髓切片改為 <em>Useful</em>（僅 Stage I–II 預計做 ISRT 或不明原因血球低下時需做）。</li>
+            <li><strong>特殊亞型</strong>：
+              <ul>
+                <li><strong>FL 3B / FLBCL</strong>：比照 DLBCL 治療。</li>
+                <li><strong>成人兒童型濾泡性淋巴瘤 (PTFL)</strong>：限 Stage I–II、頭頸部、男性居多、Ki-67 &gt;30%、無 BCL2/BCL6/IRF4 重排 → <strong>手術切除 (Preferred)</strong> 或 ISRT → 主動監測（預後極佳）。</li>
+                <li><strong>IRF4 重排 LBCL</strong>：年輕人 Waldeyer 氏環 → 比照 DLBCL。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>分期處置策略</h4>
+          <ul>
+            <li><strong>Stage I / 連續性 Stage II</strong>：<strong>ISRT (Preferred)</strong>；或 ISRT + anti-CD20 ± 化療；若腹腔/腸繫膜大腫塊可先 anti-CD20 ± 化療；若毒性大於益處可主動監測。</li>
+            <li><strong>非連續性 Stage II &amp; Stage III–IV</strong>：
+              <ul>
+                <li><strong>無治療適應症 (GELF 陰性)</strong>：<strong>主動監測 Active Surveillance</strong> <span class="badge b-cat1">Category 1</span>。</li>
+                <li><strong>有治療適應症</strong>：全身性治療 (FOLL-B)、臨床試驗、或極低劑量 ISRT (4 Gy) 緩解症狀。</li>
+              </ul>
+            </li>
+            <li><strong>POD24</strong>（24 個月內進展）：強烈不良預後指標，建議切片排除組織學轉化 (HTBCEL)。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>全身性治療處方總表 (FOLL-B)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>線別 / 情境</th><th>Preferred 首選方案</th><th>Other Recommended / 備註</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1L 高腫瘤負荷</strong></td>
+              <td>
+                • Bendamustine + Obinutuzumab 或 Rituximab <span class="badge b-warn">需 PJP/VZV 預防</span><br>
+                • CHOP + Obinutuzumab 或 Rituximab<br>
+                • CVP + Obinutuzumab 或 Rituximab<br>
+                • Lenalidomide + Rituximab (R², RELEVANCE)
+              </td>
+              <td><strong>維持治療 (Optional)</strong>：R-CHOP/R-CVP 後 R maint q8–12w × 2y (<span class="badge b-cat1">Cat 1</span>, PRIMA)；Obinutuzumab 1g q8w × 12 劑 (GALLIUM)。</td>
+            </tr>
+            <tr>
+              <td><strong>1L 低腫瘤負荷 / 年長虛弱</strong></td>
+              <td>• Rituximab 375 mg/m² weekly × 4</td>
+              <td>已移除 Chlorambucil / Cyclophosphamide ± R (2026 更新)。</td>
+            </tr>
+            <tr>
+              <td><strong>2L 復發/難治</strong></td>
+              <td>
+                • <strong>Lenalidomide + Rituximab + Epcoritamab-bysp</strong> <span class="badge b-cat1">Cat 1</span> <span class="badge b-new">2026 新增</span><br>
+                • <strong>Lenalidomide + Rituximab + Tafasitamab-cxix</strong> <span class="badge b-cat1">Cat 1</span> <span class="badge b-new">2026 升格</span><br>
+                • Bendamustine + Obinutuzumab/R（若一線未用；準備做 CAR-T/BsAb 前應避免）<br>
+                • CHOP / CVP + Obinutuzumab/R
+              </td>
+              <td>
+                Other：Lenalidomide ± Obinutuzumab/R、Obinutuzumab、Rituximab。<br>
+                <strong>2L 維持</strong>：R maint q12w × 2y (Cat 1)；R-refractory 用 Obinutuzumab 1g q8w × 12 (GADOLIN)。<br>
+                <em>2026 已移除 2L HDT/ASCR 鞏固及 Tazemetostat。</em>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3L+ 復發/難治</strong></td>
+              <td>
+                <strong>T-Cell Mediated Therapy（治療前若可行應再切片確認 CD20/CD19）：</strong><br>
+                • 雙特異性抗體：<strong>Epcoritamab-bysp</strong>、<strong>Mosunetuzumab-axgb (IV 或 SC)</strong> <span class="badge b-new">v2.2026</span><br>
+                • CD19 CAR-T：<strong>Axi-cel</strong>、<strong>Liso-cel</strong>、<strong>Tisa-cel</strong>
+              </td>
+              <td>
+                Other：<strong>Zanubrutinib + Obinutuzumab</strong> (ROSEWOOD)、Loncastuximab + R (<span class="badge b-cat2b">Cat 2B</span>)。<br>
+                3L 鞏固：精選年輕適合病人可考慮 Allo-HCT。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Marginal Zone Lymphomas -->
+    <section class="card" id="sec-mzl">
+      <div class="sec-header">
+        <h2>5. 邊緣區淋巴瘤 Marginal Zone Lymphomas (MZL)</h2>
+        <div class="sec-tags"><span class="code-tag">MZL-1</span><span class="code-tag">EMZLG / NG / NMZL / SMZL</span></div>
+      </div>
+
+      <div class="callout info">
+        <strong>共通診斷要點 (2026 更新)：</strong>典型表型 CD10-, CD5-, CD20+, cyclin D1-；MYD88 突變有助區分 WM (90%) vs MZL (10%)。<strong>SPEP + SIFE 及/或定量免疫球蛋白 (Ig) 已全面列為 Essential</strong>。PET/CT 常呈陰性，應以顯影 CT 評估。若周邊血 ALC &gt;25,000/mcL，給予 Rituximab 應分次（D1 100 mg、D2 餘量）並加強類固醇前置給藥。
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="mzl-gastric">胃部 EMZL (MALT)</button>
+        <button class="tab-btn" data-tab="mzl-nongastric">非胃部 EMZL</button>
+        <button class="tab-btn" data-tab="mzl-nodal">淋巴結型 NMZL</button>
+        <button class="tab-btn" data-tab="mzl-splenic">脾臟型 SMZL</button>
+        <button class="tab-btn" data-tab="mzl-sys">全身性處方 (MZL-A)</button>
+      </div>
+
+      <div class="tab-panel active" id="mzl-gastric">
+        <ul>
+          <li><strong>必要檢查</strong>：內視鏡切片（FNA 絕不適用）、<em>H. pylori</em> 染色（陰性需加做糞便抗原或呼氣試驗）、<strong>FISH t(11;18) / MALT1</strong>（陽性對抗生素反應率 &lt;5%）。</li>
+          <li><strong>Lugano GI 分期</strong>：I₁（黏膜/黏膜下 T1）、I₂（肌層/漿膜 T2–3）、II₁（胃周圍淋巴結 N1）、II₂（遠處腹腔淋巴結 N2）、IIE（侵犯鄰近器官 T4）、IV（廣泛/橫膈膜上）。</li>
+          <li><strong>Stage I₁, I₂, II₁ 治療</strong>：
+            <ul>
+              <li><em>H. pylori</em>(+) 且 t(11;18)(-) 或未知：<strong>幽門桿菌抗生素除菌治療</strong> → 6 個月後胃鏡切片重評（完全緩解可能需長達 18 個月）。</li>
+              <li><em>H. pylori</em>(+) 且 t(11;18)(+)：<strong>抗生素 + ISRT (Preferred)</strong> 或 Rituximab。</li>
+              <li><em>H. pylori</em>(-)：<strong>ISRT (Preferred)</strong> 或 Rituximab。</li>
+            </ul>
+          </li>
+          <li><strong>Stage II₂, IIE, IV</strong>：無治療適應症 → 主動監測；有適應症 → ISRT（若單一照野）或比照進展期 NMZL。</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="mzl-nongastric">
+        <ul>
+          <li><strong>常見部位</strong>：腸道、乳房、頭頸部、肺部、眼眶 (Orbit)、唾液腺/腮腺 (Parotid)、甲狀腺。</li>
+          <li><strong>Stage IE / 連續性 IIE</strong>：<strong>ISRT (Preferred)</strong>（眼眶首選 <strong>4 Gy 劑量調適 RT</strong>，腮腺強烈建議考慮 4 Gy）、特定器官可手術切除（肺/乳房/甲狀腺/大腸）、Rituximab、或主動監測。</li>
+          <li><strong>Stage IV</strong>：ISRT、主動監測、或比照進展期 NMZL 全身性治療。</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="mzl-nodal">
+        <ul>
+          <li><strong>處置邏輯類似 FL</strong>：Stage I / 連續性 Stage II 首選 <strong>ISRT</strong>；非連續性 Stage II 與 Stage III–IV 若無症狀/治療適應症採 <strong>主動監測</strong>，有適應症則進入全身性治療 (MZL-A)。</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="mzl-splenic">
+        <ul>
+          <li><strong>診斷特徵</strong>：脾腫大、骨髓竇內浸潤、IgM+/IgD+、CD103-/Annexin A1-/BRAF-（與毛細胞白血病 HCL 區別）；常見 NOTCH2、KLF2 突變。</li>
+          <li><strong>合併 HCV 感染</strong>：會診肝膽科，<strong>優先給予抗病毒藥物 (DAAs)</strong>（清除病毒後淋巴瘤常隨之緩解）！</li>
+          <li><strong>HCV 陰性或抗病毒治療無效</strong>：無症狀 → 主動監測；有症狀或血球低下 → <strong>Rituximab (Preferred)</strong> 或脾臟切除 (<span class="badge b-cat2b">Cat 2B</span>，術前 ≥2 週接種肺炎鏈球菌、腦膜炎雙球菌、Hib、HBV 疫苗)。</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="mzl-sys">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>線別</th><th>Preferred 首選方案</th><th>Other Recommended / 備註</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1L 初治</strong></td>
+                <td>NMZL：BR、R-CHOP、R-CVP、Rituximab（低負荷）<br>SMZL：Rituximab<br>年長虛弱：Rituximab 或 ISRT</td>
+                <td>單藥 Rituximab 後可考慮 R maint q8–12w 至多 2 年。</td>
+              </tr>
+              <tr>
+                <td><strong>2L 復發</strong></td>
+                <td>• <strong>Zanubrutinib (持續使用)</strong> (MAGNOLIA)<br>• BR（一線未用）、R-CHOP、R-CVP<br>• Lenalidomide + Rituximab (R²)</td>
+                <td>Other：Benda+Obinutuzumab、Acalabrutinib、<strong>Pirtobrutinib</strong>（cBTKi 失敗後, BRUIN）、Len+Obinutuzumab、R。<br><em>2026 移除 Ibrutinib 與 HDT/ASCR。</em></td>
+              </tr>
+              <tr>
+                <td><strong>3L+</strong></td>
+                <td>• <strong>Lisocabtagene maraleucel (Liso-cel)</strong> <span class="badge b-new">2026 新增</span> (TRANSCEND FL)</td>
+                <td>Other：Axicabtagene ciloleucel (Axi-cel, ZUMA-5)。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Mantle Cell Lymphoma -->
+    <section class="card" id="sec-mcl">
+      <div class="sec-header">
+        <h2>6. 被套細胞淋巴瘤 Mantle Cell Lymphoma (MCL)</h2>
+        <div class="sec-tags"><span class="code-tag">MANT-1 to 6B</span><span class="code-tag">MANT-A</span><span class="badge b-new">v4.2026 更新</span></div>
+      </div>
+
+      <div class="callout purple">
+        <strong>診斷必備檢查：</strong>CD5+, CD20+, CD43+, CD23-, <strong>Cyclin D1+ [t(11;14)]</strong>、<strong>SOX11+</strong>、<strong>Ki-67</strong>（&lt;30% 預後較佳）、<strong>TP53 基因定序 (Essential)</strong>（p53 IHC 僅作替代，需定序確認）。CCND1 陰性 (&lt;5%) 查 SOX11 與 FISH CCND2/CCND3。確認 Stage I–II 必須做上下消化道內視鏡；類母細胞型 (Blastoid) 或有 CNS 症狀需做腰椎穿刺。
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="mcl-wt">1L TP53 野生型 &amp; EA4151 MRD 分層</button>
+        <button class="tab-btn" data-tab="mcl-mut">TP53 突變型 &amp; 惰性型 MCL</button>
+        <button class="tab-btn" data-tab="mcl-rr">復發/難治 MCL (2L / 3L+)</button>
+      </div>
+
+      <div class="tab-panel active" id="mcl-wt">
+        <ul>
+          <li><strong>Stage I–II 非大腫塊</strong>：連續性 → ISRT 或溫和誘導 ± ISRT；非連續性 → 溫和誘導或精選病人主動監測。</li>
+          <li><strong>Stage II 大腫塊 / 非連續性、Stage III–IV（適合積極治療）</strong>：
+            <ul>
+              <li><span class="badge b-pref">Preferred</span> <strong>TRIANGLE 方案</strong>：R-CHOP/cBTKi（Acalabrutinib / Ibrutinib / Zanubrutinib，<span class="badge b-new">替代 cBTKi 升格 2A</span>）交替 RDHA-platinum → R + cBTKi 維持。</li>
+              <li><span class="badge b-pref">Preferred</span> BR → HD-Cytarabine + R；LyMA (RDHA-platinum ×4)；NORDIC (maxi-R-CHOP 交替 HD-AraC+R)。<em>（2026 已移除 HyperCVAD）</em></li>
+            </ul>
+          </li>
+          <li><strong>積極誘導後 CR 之 MRD 分層鞏固 (ECOG-ACRIN EA4151)</strong> <span class="badge b-new">2026 重大更新</span>：
+            <ul>
+              <li><strong>CR 且 uMRD6 (&lt;10⁻⁶)</strong>：<strong>免除 HDT/ASCR</strong>，直接進入維持治療（Rituximab q8w × 3y ± cBTKi × 2y）。</li>
+              <li><strong>CR 且 dMRD6 (&gt;10⁻⁶)</strong>：考慮 HDT/ASCR 鞏固 → 維持治療。</li>
+              <li><strong>PR</strong>：轉換化療免疫療法或 cBTKi（若未使用過 cBTKi 為首選）直至進展。</li>
+            </ul>
+          </li>
+          <li><strong>不適合積極治療（溫和誘導）</strong>：
+            <ul>
+              <li><span class="badge b-pref">Preferred</span> <strong>Acalabrutinib (持續) + BR → R 維持 2 年</strong> (ECHO) <span class="badge b-new">2026 新增</span>；<strong>Acalabrutinib (持續) + R</strong>；BR。</li>
+              <li>Other：R-CHOP → R maint (Cat 1)、Ibrutinib + R → R maint (ENRICH)、R²、VR-CAP。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="mcl-mut">
+        <div class="grid-2">
+          <div class="box">
+            <h4>TP53 突變型 MCL（傳統化療與 ASCT 預後差）</h4>
+            <ul>
+              <li><strong>強烈建議臨床試驗！</strong></li>
+              <li><strong>各體能皆適用</strong>：<strong>Venetoclax + Zanubrutinib + Obinutuzumab (BOVen)</strong>。</li>
+              <li><strong>適合積極治療</strong>：<strong>TRIANGLE</strong> 方案。</li>
+              <li><strong>不適合積極治療</strong>：<strong>Acalabrutinib (持續) + Rituximab</strong>。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>惰性型 MCL (Indolent / Leukemic Non-nodal)</h4>
+            <ul>
+              <li>特徵：SOX11-、IGHV 突變、白血病表現、脾腫大、無顯著淋巴結腫大、Ki-67 &lt;10%。</li>
+              <li>處置：<strong>主動監測</strong>直至出現症狀或進展；進展時需<strong>重新切片並檢測 TP53 定序</strong>再決定治療。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="mcl-rr">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>情境分類 (2026 新分流)</th><th>建議治療方案</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>cBTKi 未使用過 或 晚期復發 (&gt;24 個月)</strong> (MANT-6A)</td>
+                <td>
+                  <span class="badge b-pref">Preferred</span> <strong>Acalabrutinib</strong>、<strong>Zanubrutinib</strong>、Lenalidomide + R。<br>
+                  Other：Ibrutinib ± R。<br>
+                  Useful：BR、Bortezomib ± R、RDHA-P、GEMOX+R、Ibrutinib+Venetoclax (SYMPATICO)、RBAC500、Venetoclax ± R。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>cBTKi 治療中進展 或 早期復發 (&lt;24 個月)</strong> (MANT-6B)</td>
+                <td>
+                  • 非共價 BTKi：<strong>Pirtobrutinib</strong> (BRUIN)<br>
+                  • CD19 CAR-T：<strong>Brexu-cel</strong> (ZUMA-2)、<strong>Liso-cel</strong> (TRANSCEND)<br>
+                  • 雙特異性抗體：<strong>Glofitamab</strong> (<span class="badge b-new">升格 2A</span>，MCL 的 CRS 風險較高)、<strong>Mosunetuzumab (IV/SC) + Polatuzumab</strong> (<span class="badge b-new">2026 新增 2A</span>)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3L+ (≥2 線含 BTKi 失敗)</strong></td>
+                <td>• <strong>Sonrotoclax</strong>（BCL2 抑制劑，Category 2A）<span class="badge b-new">v4.2026 最新加入</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DLBCL -->
+    <section class="card" id="sec-dlbcl">
+      <div class="sec-header">
+        <h2>7. 瀰漫性大 B 細胞淋巴瘤 Diffuse Large B-Cell Lymphoma (DLBCL)</h2>
+        <div class="sec-tags"><span class="code-tag">BCEL-1 to 10</span><span class="code-tag">BCEL-A / B / C</span></div>
+      </div>
+
+      <div class="callout info">
+        <strong>分子分型必做檢查：</strong>IHC 依 Hans 演算法區分 GCB vs non-GCB（CD10, BCL6, IRF4/MUM1）及 BCL2, MYC。<strong>FISH MYC 為 Essential</strong>；若 MYC 陽性，必須加做 FISH BCL2 與 BCL6 以排除 HGBL (Double/Triple-Hit)。
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dl-1l">一線治療 (1L) &amp; CNS 預防</button>
+        <button class="tab-btn" data-tab="dl-rr-early">R/R &lt;12 個月或原發難治</button>
+        <button class="tab-btn" data-tab="dl-rr-late">R/R &gt;12 個月 &amp; 3L+</button>
+        <button class="tab-btn" data-tab="dl-special">特殊亞型 (腿型 / ALK+ / MGZL)</button>
+      </div>
+
+      <div class="tab-panel active" id="dl-1l">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>臨床分層</th><th>一線標準處置</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stage I–II 非大腫塊 (&lt;7.5 cm), smIPI 0–1</strong> (BCEL-4)</td>
+                <td>R-CHOP × 3 → 期中 PET：<br>• CR (5-PS 1–3) → <strong>R-CHOP × 1（共 4 療程，FLYER/S1001）</strong>或 ISRT。<br>• PR (5-PS 4) → 切片確認 → R-CHOP × 1–3（共 4–6 療程）± ISRT 或 ISRT。</td>
+              </tr>
+              <tr>
+                <td><strong>Stage I–II 大腫塊 (≥7.5 cm), smIPI 0–1</strong> (BCEL-5)</td>
+                <td>R-CHOP × 3–4 → PET CR/PR → 完成共 6 療程 ± 鞏固 ISRT。</td>
+              </tr>
+              <tr>
+                <td><strong>Stage I–II smIPI &gt;1、廣泛腸繫膜、Stage III–IV</strong> (BCEL-6)</td>
+                <td><span class="badge b-pref">Preferred</span> <span class="badge b-cat1">Cat 1</span> <strong>R-CHOP</strong> 或 <strong>Pola-R-CHP</strong>（適用於 IPI ≥2 / smIPI &gt;1, POLARIX），共 6 療程。<br>Other：DA-EPOCH-R。治療結束 PET 陽性應切片（無法切片時 ctDNA-MRD &lt;1 ppm 可參考, Cat 2B）。</td>
+              </tr>
+              <tr>
+                <td><strong>心臟 LVEF 不佳 / 年長虛弱 (&gt;80y)</strong></td>
+                <td>LVEF 不佳：DA-EPOCH-R、R-CDOP、R-CEOP、R-GCVP。<br>非常虛弱 / &gt;80y：<strong>R-mini-CHOP</strong>、R-CDOP、R-GCVP。</td>
+              </tr>
+              <tr>
+                <td><strong>CNS 預防與侵犯</strong></td>
+                <td>• <strong>預防適應症</strong>：CNS-IPI 高風險 (4–6 分)、腎/腎上腺、睪丸、腿型 PC-DLBCL、Stage IE 乳房 → <strong>HD-MTX 3–3.5 g/m² × 2–4 次</strong> 及/或 IT MTX/Ara-C 4–8 劑。<br>• <strong>合併實質 CNS 侵犯</strong>：HD-MTX ≥3 g/m²（首選 21 天療程之 D15）+ 含小紅莓化療免疫。<br>• <strong>腦膜侵犯</strong>：IT Ara-C/MTX/HC（可考慮 Ommaya）± HD-MTX；考慮 HDT/ASCR 鞏固。<br>• <strong>睪丸淋巴瘤</strong>：化療後必加<strong>陰囊放療 (25–30 Gy)</strong> + CNS 預防。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="dl-rr-early">
+        <div class="grid-2">
+          <div class="box">
+            <h4>適合 CAR-T 治療者 (BCEL-7)</h4>
+            <ul>
+              <li><span class="badge b-pref">Preferred</span> <span class="badge b-cat1">Category 1</span> <strong>Axi-cel</strong> (ZUMA-7) 或 <strong>Liso-cel</strong> (TRANSFORM)。</li>
+              <li><strong>Holding (採集前) vs Bridging (採集後)</strong> <span class="badge b-new">2026 釐清</span>：
+                <ul>
+                  <li>採集前 (Holding) 可用 DHA-P、GDP、GEMOX、ICE、Pola+R、ISRT。</li>
+                  <li><strong>⚠️ 務必將 Bendamustine 延至白血球採集 (Leukapheresis) 之後</strong>，以免損害 T 細胞品質！</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>不適合 CAR-T 治療者 (BCEL-C 2/7)</h4>
+            <ul>
+              <li><span class="badge b-pref">Preferred</span>：
+                <ul>
+                  <li><strong>GEMOX + Polatuzumab + R</strong> (POLARGO, Cat 2A) <span class="badge b-new">2026 新增</span></li>
+                  <li><strong>GEMOX + Glofitamab</strong> (Cat 2A)、<strong>GEMOX + Epcoritamab</strong></li>
+                  <li><strong>Glofitamab + Polatuzumab</strong> (<span class="badge b-cat2b">Cat 2B</span>) <span class="badge b-new">v2.2026 新增</span></li>
+                  <li><strong>Mosunetuzumab (IV/SC) + Polatuzumab</strong></li>
+                  <li>Polatuzumab ± Bendamustine ± R</li>
+                  <li>Lenalidomide + Tafasitamab（不含原發難治者）</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="dl-rr-late">
+        <ul>
+          <li><strong>&gt;12 個月復發 — 計畫自體移植 (BCEL-8)</strong>：<span class="badge b-pref">Preferred</span> DHA-P ± R、GDP ± R、ICE ± R → 達 CR 者行 <strong>HDT/ASCR <span class="badge b-cat1">Cat 1</span></strong> ± ISRT；PR 者考慮 CAR-T 或 HDT/ASCR。</li>
+          <li><strong>&gt;12 個月復發 — 不計畫移植</strong>：<span class="badge b-pref">Preferred</span> <strong>Liso-cel (CAR-T)</strong> (PILOT)、GEMOX + (Epco / Glofit / Pola-R)、Len+Tafa、Pola±BR、Mosun+Pola、Glofit+Pola (2B)。</li>
+          <li><strong>3L+ 復發/難治 (BCEL-9)</strong>：
+            <ul>
+              <li><span class="badge b-pref">Preferred</span> <strong>CD19 CAR-T</strong>（Axi-cel、Liso-cel、Tisa-cel）與 <strong>CD3×CD20 雙抗</strong>（<strong>Epcoritamab</strong>、<strong>Glofitamab</strong>，需確認 CD20+）。</li>
+              <li>Other：<strong>Lenalidomide + Brentuximab vedotin + R</strong> (ECHELON-3)、Loncastuximab tesirine (LOTIS-2)、Selinexor (SADAL)。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="dl-special">
+        <div class="grid-3">
+          <div class="box">
+            <h4>PC-DLBCL, Leg Type (BCEL-10)</h4>
+            <p>原發皮膚腿型大 B 細胞淋巴瘤。<strong>2026 更新</strong>：1L 由 R-CHOP 改為 <strong>Pola-R-CHP</strong> ± 局部 ISRT（T1–2 或 T3），並評估 CNS 預防。</p>
+          </div>
+          <div class="box">
+            <h4>ALK+ LBCL (BCEL-B 1/2)</h4>
+            <p>CD20 陰性、漿母細胞樣、t(2;17) CLTC::ALK、中位年齡 40 歲男性。1L 不用 Rituximab：DA-EPOCH、CHOEP、CHOP（早期+ISRT）、HyperCVAD/CODOX-M-IVAC。R/R：含鉑化療→ASCT；次世代 ALK 抑制劑（<strong>Alectinib, Lorlatinib</strong> &gt; Crizotinib → 達 CR 考慮 Allo-HCT）；CD19+ 可用 CD19 CAR-T <span class="badge b-new">2026 新增</span>。</p>
+          </div>
+          <div class="box">
+            <h4>縱膈灰區淋巴瘤 MGZL (BCEL-B 2/2)</h4>
+            <p>兼具 PMBL 與 CHL 特徵，20–40 歲年輕男性前縱膈腫塊。不可僅憑粗針切片診斷。預後較差，用侵襲性 LBCL 方案（DA-EPOCH-R、R-CHOP；<strong>不建議 Pola-R-CHP</strong>）+ 局限期鞏固 ISRT (30–36 Gy)。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PMBL -->
+    <section class="card" id="sec-pmbl">
+      <div class="sec-header">
+        <h2>8. 原發性縱膈腔大 B 細胞淋巴瘤 (PMBL)</h2>
+        <div class="sec-tags"><span class="code-tag">PMBL-1</span></div>
+      </div>
+      <ul>
+        <li><strong>臨床病理特徵</strong>：年輕成人（中位 35 歲，女性略多）、前縱膈腔大腫塊、胸腺 B 細胞來源；CD20+, CD23+, CD30 弱/不均勻陽性，常表現 PD-L1/PD-L2。</li>
+        <li><strong>一線治療</strong>：<strong>DA-EPOCH-R × 6</strong>（多數可免除縱膈放療）、R-CHOP-14 × 4–6（若 4 療程 CR 可接 ICE × 3 ± R, Cat 2B）、或 R-CHOP-21 × 6。</li>
+        <li><strong>治療結束 PET 處置</strong>：
+          <ul>
+            <li>CR (5-PS 1–3)：DA-EPOCH-R / R-CHOP-14 後<strong>主動監測</strong>；R-CHOP-21 後可選 ISRT 或監測。</li>
+            <li>PR (5-PS 4)：切片確認（DA-EPOCH-R 後輕微高於肝臟攝取可密切追蹤）→ 陽性者給 ISRT (36–50 Gy) 或 R/R 治療。</li>
+          </ul>
+        </li>
+        <li><strong>復發/難治 (R/R)</strong>：<strong>Pembrolizumab</strong> (KEYNOTE-170)、<strong>Nivolumab ± Brentuximab vedotin</strong> (<span class="badge b-cat2b">Cat 2B</span>, CheckMate 436)，或比照 R/R DLBCL（含 CAR-T）。</li>
+      </ul>
+    </section>
+
+    <!-- 9. HTBCEL -->
+    <section class="card" id="sec-htbcel">
+      <div class="sec-header">
+        <h2>9. 惰性淋巴瘤轉化為大 B 細胞淋巴瘤 (HTBCEL)</h2>
+        <div class="sec-tags"><span class="code-tag">HTBCEL-1 to 3</span><span class="code-tag">HTBCEL-A</span></div>
+      </div>
+      <ul>
+        <li><strong>臨床警訊</strong>：FL 年轉化率約 2–3%（MZL 較低）。若 LDH 驟升、單一病灶不成比例快速長大、出現結外侵犯或 B 症狀、PET 出現不一致之高 SUVmax → <strong>務必針對最亮 (FDG-avid) 病灶切片</strong>。</li>
+        <li><strong>先前未曾或極少治療者</strong>：若為 HGBL (MYC+BCL2) → 依 HGBL-1；若為 DLBCL 或 MYC+BCL6 → 含小紅莓化療免疫療法 (BCEL-C 1L) ± ISRT → CR 者監測（廣泛共存 FL 可考慮 R maint）；PR/PD 者評估 CAR-T 或二線方案。</li>
+        <li><strong>先前已接受多次化療免疫療法 (≥2 線)</strong>：
+          <ul>
+            <li>適合移植：R-CHOP（若未用過）、DHA-P ± R、GDP、ICE ± R → CR 考慮 HDT/ASCR 或監測。</li>
+            <li>不適合移植：R-CHOP（未用過）、Pola ± Benda ± R、Len + Tafa；Other：R-CEOP、R-GDP、R-GEMOX、<strong>Len + Brentuximab vedotin + R (2A)</strong> <span class="badge b-new">2026 新增</span>、Loncastuximab、Selinexor（限 TFL ≥2L）。</li>
+            <li><strong>T-Cell Mediated</strong>：CAR-T（Axi-cel, Liso-cel, Tisa-cel）、雙抗（Epcoritamab, Glofitamab, ≥2L）。</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 10. HGBL -->
+    <section class="card" id="sec-hgbl">
+      <div class="sec-header">
+        <h2>10. 高度惡性 B 細胞淋巴瘤 High-Grade B-Cell Lymphomas (HGBL)</h2>
+        <div class="sec-tags"><span class="code-tag">HGBL-1</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <h4>HGBL with MYC &amp; BCL2 (± BCL6) [DHL / THL]</h4>
+          <ul>
+            <li><strong>建議臨床試驗</strong>；局限期可合併鞏固性 ISRT。</li>
+            <li><strong>誘導方案</strong>：<strong>DA-EPOCH-R (Preferred)</strong>、R-HyperCVAD、R-CODOX-M/IVAC；R-CHOP 療效較差（僅限 IPI &lt;2 考慮）；年長虛弱用 R-mini-CHOP。</li>
+            <li><strong>註記 (2026)</strong>：TdT 表現具預後意義但不改變治療選擇；僅 IHC 雙表現 (Double-expressor, DEL) 無 FISH 重排者，仍以標準 DLBCL (R-CHOP) 治療。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>HGBL with MYC &amp; BCL6 / HGBL-NOS</h4>
+          <ul>
+            <li><strong>MYC + BCL6 (ICC)</strong>：預後與 DLBCL-NOS 相當，原則比照 DLBCL 處置（臨床上仍常考慮 DA-EPOCH-R）。</li>
+            <li><strong>HGBL-NOS</strong>：臨床試驗、DA-EPOCH-R、Pola-R-CHP (<span class="badge b-cat2b">Cat 2B</span>)、R-CHOP、R-mini-CHOP、R-HyperCVAD、R-CODOX-M/IVAC。</li>
+            <li><strong>復發/難治</strong>：比照 R/R DLBCL (BCEL-7 / BCEL-8)。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Burkitt Lymphoma -->
+    <section class="card" id="sec-bl">
+      <div class="sec-header">
+        <h2>11. 柏基特氏淋巴瘤 Burkitt Lymphoma (BL)</h2>
+        <div class="sec-tags"><span class="code-tag">BURK-1 to 3</span><span class="code-tag">BURK-A</span></div>
+      </div>
+
+      <div class="callout danger">
+        <strong>急症與禁忌提醒：</strong>Ki-67 ≥95%、CD10+, CD20+, BCL2-, BCL6+, TdT-，帶 <strong>MYC 重排</strong> t(8;14)/t(2;8)/t(8;22)（無 BCL2/BCL6；若 MYC- 需以微陣列測 11q 異常）。<strong>必做腰椎穿刺 + CSF 流式、HIV、HBV 及積極 TLS 預防。⚠️ R-CHOP 絕對不足以治療 Burkitt Lymphoma！</strong>
+      </div>
+
+      <ul>
+        <li><strong>風險分層</strong>：<strong>低風險</strong> = LDH 正常 <strong>且</strong>（Stage I 單一腹腔外病灶 &lt;10 cm <strong>或</strong> 完全切除之腹腔病灶）；其餘皆屬<strong>高風險</strong>。</li>
+        <li><strong>&lt;60 歲低風險</strong>：R-CODOX-M (×3)、<strong>DA-EPOCH-RR</strong>（×2 後 PET：CR → 再 ×1 共 3 療程；PR → 轉 DA-EPOCH-R ×4 共 6 療程 + IT MTX）、R-HyperCVAD。</li>
+        <li><strong>&lt;60 歲高風險</strong>：<strong>R-CODOX-M/IVAC</strong>、<strong>R-HyperCVAD</strong>（若有症狀性 CNS 侵犯，先給穿透 CNS 之部分）、無法耐受者改 DA-EPOCH-R ×6 + IT MTX。</li>
+        <li><strong>≥60 歲</strong>：低風險用 DA-EPOCH-RR；高風險用 DA-EPOCH-R ×6 + 密集 IT MTX（活動性 CSF 侵犯：每週 2 次×4 週 → 每週 1 次×6 週 → 每月 1 次×6 個月）。</li>
+        <li><strong>復發/難治</strong>：&gt;6–18 個月復發 → 臨床試驗或 2L（DA-EPOCH-R、R-ICE、R-IVAC、HD-AraC+R、R-GDP、<strong>Glofitamab + Polatuzumab 作為 Allo-HCT 橋接</strong> <span class="badge b-new">2026 新增</span>）→ 達 CR/PR 行 HDT/ASCR 或 Allo-HCT。&lt;6 個月復發預後極差，以臨床試驗或緩解性治療為主。</li>
+      </ul>
+    </section>
+
+    <!-- 12. HIV-Related -->
+    <section class="card" id="sec-hiv">
+      <div class="sec-header">
+        <h2>12. HIV 相關 B 細胞淋巴瘤</h2>
+        <div class="sec-tags"><span class="code-tag">HIVLYM-1 to 4</span><span class="code-tag">HIVLYM-A / B</span></div>
+      </div>
+      <ul>
+        <li><strong>抗反轉錄病毒治療 (ART) 原則</strong>：與化療<strong>同步給予</strong>以提升 CR 率與免疫重建；<strong>避免 Zidovudine、Cobicistat、Ritonavir</strong>（CYP3A4 交互作用與骨髓毒性）。全面給 G-CSF；若 CD4 &lt;50 加強感染預防監測（感染風險極高時考慮省略 Rituximab）。穩定服藥之 HIV+ DLBCL 病人<strong>符合 CAR-T 資格</strong>。</li>
+        <li><strong>HIV-DLBCL / HHV8+ DLBCL / PEL</strong>：<span class="badge b-pref">Preferred</span> <strong>EPOCH 依 CD4 調降 Cyclophosphamide 劑量 (HIVLYM-B)</strong> + Rituximab（CD20 陰性如 PEL 省略 R）。
+          <ul><li><em>HIVLYM-B Cycle 1 D5 Cyclophosphamide</em>：CD4 &gt;200 → 750 mg/m²；CD4 50–200 → 375 mg/m²；CD4 &lt;50 → ≤187.5 mg/m²。</li></ul>
+        </li>
+        <li><strong>HIV-BL</strong>：<span class="badge b-pref">Preferred</span> Modified R-CODOX-M/IVAC、DA-EPOCH-R；Other：R-HyperCVAD。</li>
+        <li><strong>漿母細胞淋巴瘤 Plasmablastic Lymphoma (PBL)</strong>（亦適用 HIV 陰性 PBL；CD20-, EBV+, CHOP 不足）：<span class="badge b-pref">Preferred</span> <strong>DA-EPOCH</strong> 或 <strong>EPOCH + Daratumumab</strong> <span class="badge b-new">2026 新增</span>；高風險 (aaIPI &gt;2, MYC+, TP53 del) CR1 考慮 HDT/ASCR，局限期考慮鞏固 ISRT。</li>
+        <li><strong>HIV 原發 CNS 淋巴瘤</strong>：立即啟動 ART + HD-MTX（即使 HIV 控制不佳或體能邊緣）；不適合全身性化療者採單獨放療。</li>
+      </ul>
+    </section>
+
+    <!-- 13. Lymphoblastic Lymphoma -->
+    <section class="card" id="sec-ll">
+      <div class="sec-header">
+        <h2>13. 淋巴母細胞淋巴瘤 Lymphoblastic Lymphoma (LL)</h2>
+        <div class="sec-tags"><span class="code-tag">BLAST-1</span></div>
+      </div>
+      <ul>
+        <li>約 90% 為 T-LBL、10% 為 B-LL，本質為結外表現之急性淋巴母細胞白血病 (T-ALL / B-ALL)。</li>
+        <li><strong>必要診斷</strong>：IHC/流式 TdT+, CD34+, MPO-, lysozyme-；FISH 查 MYC, t(9;22)/BCR::ABL1, t(8;14), <strong>Ph-like</strong> <span class="badge b-new">2026 新增</span>；<strong>必做骨髓切片與腰椎穿刺/CSF 流式</strong>。</li>
+        <li><strong>治療原則</strong>：<strong>全面比照 NCCN 急性淋巴母細胞白血病 (ALL) 指引治療</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- 14. PTLD -->
+    <section class="card" id="sec-ptld">
+      <div class="sec-header">
+        <h2>14. 移植後淋巴增生性疾病 (PTLD)</h2>
+        <div class="sec-tags"><span class="code-tag">PTLD-1 to 3</span><span class="code-tag">PTLD-A</span></div>
+      </div>
+      <ul>
+        <li>發生於實體器官移植（多為受贈者來源）或異體造血幹細胞移植（多為捐贈者來源）。<strong>必要檢查</strong>：EBER-ISH、血漿 EBV DNA PCR、完整免疫抑制劑史。</li>
+        <li><strong>核心第一步 — 調降免疫抑制劑 (RIS)</strong>：與移植團隊協作（CNI 減量 50%、停用抗代謝藥物），並於 <strong>2–4 週內重評</strong>。</li>
+        <li><strong>非破壞性 / 增生性 PTLD</strong>：RIS → CR 者維持監測與 EBV PCR；PR/PD 者給 Rituximab。</li>
+        <li><strong>單形性 (Monomorphic) 與多形性 (Polymorphic) B 細胞 PTLD</strong>：
+          <ul>
+            <li><strong>序貫風險分層療法 (PTLD-1)</strong>：Rituximab 375 mg/m² weekly × 4 → 2–4 週後 PET：陰性 (5-PS 1–3) → R q3w × 4；陽性 (5-PS 4–5) → R-CHOP q3w + G-CSF × 4。</li>
+            <li><strong>同步化療免疫療法</strong>：Pola-R-CHP (IPI ≥2)、R-CHOP；虛弱者用 R-CEOP、R-CVP、<strong>R-GCVP</strong> <span class="badge b-new">2026 新增 2A</span>。</li>
+            <li><strong>難治/進展</strong>：二線化療免疫、BCEL-7、臨床試驗、或 <strong>EBV-CTL</strong>（EBV 驅動型）。</li>
+          </ul>
+        </li>
+        <li><strong>原發 CNS PTLD</strong>：HD-MTX（注意腎功能；替代用 Ara-C）+ Rituximab。CHL 型與 T 細胞型 PTLD 分別比照 HL 與 T 細胞淋巴瘤指引。</li>
+      </ul>
+    </section>
+
+    <!-- 15. NHODG-A IHC & Molecular -->
+    <section class="card" id="sec-ihc">
+      <div class="sec-header">
+        <h2>15. 免疫表型與分子鑑別診斷速查</h2>
+        <div class="sec-tags"><span class="code-tag">NHODG-A 1–8</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>細胞大小 / 類別</th><th>關鍵標記組合</th><th>對應診斷</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>小細胞 (CD5+)</strong></td><td>CD23+, LEF1+, Cyclin D1-<br>CD23-, Cyclin D1+, SOX11+, t(11;14)</td><td><strong>CLL / SLL</strong><br><strong>MCL</strong></td></tr>
+            <tr><td><strong>小細胞 (CD5-, CD10+)</strong></td><td>BCL2+, t(14;18)<br>BCL2-, Ki-67 &gt;30%, 無 BCL2/6/IRF4 重排</td><td><strong>Classic FL</strong><br><strong>Pediatric-type FL (PTFL)</strong></td></tr>
+            <tr><td><strong>小細胞 (CD5-, CD10-)</strong></td><td>CD103+, CD25+, Annexin A1+, BRAF V600E+<br>MYD88 L265P+ (90%), IgM<br>MYD88 多陰性, 邊緣區分布</td><td><strong>毛細胞白血病 (HCL)</strong><br><strong>LPL / WM</strong><br><strong>MZL (EMZL / NMZL / SMZL)</strong></td></tr>
+            <tr><td><strong>中等細胞 (± 星空現象)</strong></td><td>CD10+, BCL2-, Ki-67 ≥95%, MYC+<br>Cyclin D1+, SOX11+<br>MYC + BCL2 (± BCL6) 重排<br>MYC-, 11q 異常</td><td><strong>Burkitt Lymphoma</strong><br><strong>Blastoid MCL</strong><br><strong>HGBL (DHL/THL)</strong><br><strong>HGBL/LBCL with 11q</strong></td></tr>
+            <tr><td><strong>大細胞</strong></td><td>CD20+, Hans (CD10/BCL6/MUM1)<br>CD20-, CD138+, EBER+<br>CD20-, CD138+, HHV8+<br>CD20-, ALK+ [t(2;17)]</td><td><strong>DLBCL (GCB vs non-GCB)</strong><br><strong>Plasmablastic Lymphoma (PBL)</strong><br><strong>Primary Effusion Lymphoma (PEL)</strong><br><strong>ALK+ LBCL</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 16. Supportive Care -->
+    <section class="card" id="sec-supp">
+      <div class="sec-header">
+        <h2>16. 支持性照護與緊急併發症處置</h2>
+        <div class="sec-tags"><span class="code-tag">NHODG-B 1–5</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🚨 腫瘤溶解症候群 (TLS)</h4>
+          <ul>
+            <li>特徵：高鉀、高尿酸、高磷、低鈣、急性腎損傷。</li>
+            <li><strong>低風險</strong>：Allopurinol 或 Febuxostat（治療前 2–3 天開始，共 10–14 天）+ 水分補充。</li>
+            <li><strong>中風險</strong>（Stage I/II, LDH &lt;2×ULN）：Allopurinol/Febuxostat，若腎功能異常且實驗室超標改 Rasburicase。</li>
+            <li><strong>高風險</strong>（Stage III/IV 或 LDH ≥2×ULN，如 BL/HGBL）：<strong>Rasburicase</strong>（單次固定 3–6 mg 通常即足夠）。<br><span class="badge b-warn">⚠️ 使用 Rasburicase 前必測 G6PD！</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>🦠 HBV / HCV / JCV 病毒再活化</h4>
+          <ul>
+            <li><strong>HBV（所有抗 CD20 單抗前必查 HBsAg + HBcAb）</strong>：任一陽性即啟動預防 → <strong>首選 Entecavir</strong>（避免 Lamivudine 抗藥性；替代 Tenofovir），治療期間每月、結束後每 3 個月監測 HBV DNA PCR，<strong>持續預防至停藥後長達 12 個月</strong>。</li>
+            <li><strong>HCV</strong>：無症狀低惡性度 NHL → 先用 DAAs；侵襲性 NHL → 先化療免疫 + 監測肝功能/病毒量 → 達 CR 後用 DAAs。</li>
+            <li><strong>JCV / PML</strong>：Rituximab、Brentuximab vedotin 罕見致死性腦白質病變，確診靠 CSF JCV PCR。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>💉 抗 CD20 單抗與 HD-MTX 毒性</h4>
+          <ul>
+            <li><strong>抗 CD20 單抗</strong>：首劑無輸注反應者可改 90 分鐘快速輸注；高達 20% 發生延遲性嗜中性球低下；若發生嚴重黏膜皮膚反應（SJS/TEN）切勿再試同藥物，改換他種抗 CD20（如 Obinutuzumab）；SC Rituximab 需先完成 ≥1 次全劑量 IV。</li>
+            <li><strong>HD-MTX 排除延遲</strong>：給藥後 <strong>48–60 小時內</strong>使用 <strong>Glucarpidase</strong>（條件：MTX &gt;2 SD [MTXPK.org] 或 36h &gt;30 μM、42h &gt;10 μM、48h &gt;5 μM）；<strong>Glucarpidase 給藥前後 2 小時暫停 Leucovorin</strong>。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>🦴 感染、免疫球蛋白與骨骼健康</h4>
+          <ul>
+            <li><strong>預防</strong>：Bendamustine / 雙抗 / CAR-T 留意 PJP 與 VZV 預防；COVID-19 暴露前預防可考慮 Pemivibart。</li>
+            <li><strong>低丙種球蛋白血症</strong>：反覆嚴重感染者給予 IVIG 補充。</li>
+            <li><strong>類固醇骨骼照護</strong>：測 25-OH Vit D、1 年後查 BMD、計算 FRAX（主要骨折 ≥20% 或髖部 ≥3% 即治療）；補鈣與 Vit D，首選雙磷酸鹽類（替代 Denosumab；放療部位禁用 Teriparatide）；警覺股骨頭缺血性壞死 (AVN)。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. Lugano Criteria -->
+    <section class="card" id="sec-lugano">
+      <div class="sec-header">
+        <h2>17. Lugano 療效評估標準</h2>
+        <div class="sec-tags"><span class="code-tag">NHODG-C 1–3</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>療效分類</th><th>PET-CT 評估 (FDG 親和性亞型)</th><th>CT 評估 (非親和性亞型如 MZL)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>完全緩解 (CR / CMR)</strong></td><td><strong>5-PS 1、2 或 3 分</strong>（不論殘餘腫塊大小）；無新病灶；骨髓無 FDG 攝取證據。</td><td>所有目標淋巴結長徑 (LDi) <strong>≤ 1.5 cm</strong>；無結外病灶；脾臟恢復正常；骨髓正常。</td></tr>
+            <tr><td><strong>部分緩解 (PR / PMR)</strong></td><td>5-PS 4 或 5 分，但攝取較基準<strong>下降</strong>且無新病灶（期中評估代表有效；治療結束代表殘餘病灶）。</td><td>目標病灶直徑乘積總和 (SPD) 縮小 <strong>≥ 50%</strong>；脾臟超出正常部分縮小 &gt;50%；無新病灶。</td></tr>
+            <tr><td><strong>無反應/穩定 (NR / SD)</strong></td><td>5-PS 4 或 5 分，攝取與基準無明顯變化且無新病灶。</td><td>未達 CR/PR 且未達 PD 標準。</td></tr>
+            <tr><td><strong>疾病進展 (PD)</strong></td><td>5-PS 4 或 5 分且攝取較基準<strong>增加</strong>，及/或出現新的 FDG 親和性病灶。</td><td>任一病灶 PPD 較最低點增加 <strong>≥ 50%</strong> 且 LDi &gt;1.5 cm，或出現新病灶。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 18. Radiation Therapy -->
+    <section class="card" id="sec-rt">
+      <div class="sec-header">
+        <h2>18. 放射治療原則 (ISRT 劑量速查)</h2>
+        <div class="sec-tags"><span class="code-tag">NHODG-D 1–4</span><span class="badge b-new">2026 劑量更新</span></div>
+      </div>
+      <p>現代標準為 <strong>受累部位放療 (ISRT)</strong>，以 CT 模擬定位勾畫 GTV/CTV/PTV，採用 IMRT/VMAT 或質子治療，縱膈與腹部病灶搭配深吸氣閉氣 (DIBH) 或呼吸門控以保護心肺正常組織。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>亞型 / 臨床情境</th><th>建議劑量 (Gy)</th><th>重點說明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>FL (根治性)</strong></td><td>24 – 30 Gy</td><td>Stage I / 連續性 II 首選</td></tr>
+            <tr><td><strong>MZL (根治性)</strong> <span class="badge b-new">2026</span></td><td>常規 <strong>24 Gy</strong> (LC &gt;95%)<br>或 劑量調適 <strong>4 Gy</strong> + 反應不佳補 20–24 Gy</td><td>胃部每次 1.5 Gy；<strong>眼眶首選 4 Gy</strong>，腮腺強烈建議考慮 4 Gy (LC 60–80%)</td></tr>
+            <tr><td><strong>MCL</strong> <span class="badge b-new">2026</span></td><td>原發/PR 鞏固 <strong>24–36 Gy</strong>；CR 鞏固 24–30 Gy</td><td>對放療敏感</td></tr>
+            <tr><td><strong>DLBCL / HGBL / PMBL / MGZL</strong> <span class="badge b-new">2026</span></td><td>
+              • 單獨原發：40 Gy<br>
+              • CR (5-PS 1–3) 鞏固：<strong>20 Gy</strong> (DLBCL/HGBL) / <strong>30–36 Gy</strong> (MGZL/PBL/PMBL)<br>
+              • PR (5-PS 4) 鞏固：36 – 50 Gy<br>
+              • 難治性：40 – 55 Gy；HCT 併用：20 – 36 Gy<br>
+              • 睪丸預防性陰囊 RT：<strong>25 – 30 Gy</strong>
+            </td><td>2026 將 DLBCL/HGBL CR 後鞏固劑量調降至 20 Gy</td></tr>
+            <tr><td><strong>緩解性 (Palliative)</strong></td><td>惰性 (FL/MZL/MCL/SLL)：<strong>2 Gy × 2 或 4 Gy × 1</strong><br>侵襲性 (DLBCL/HGBL/PMBL/BL)：20–30 Gy (5–10 fx)</td><td>低劑量 4 Gy 對惰性淋巴瘤緩解效果極佳</td></tr>
+            <tr><td><strong>CAR-T 橋接放療 (Bridging)</strong></td><td>局限病灶：20–40 Gy；廣泛病灶：20–30 Gy (大分割)</td><td>不影響 T 細胞功能，適合快速控病</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 19. Abbreviations -->
+    <section class="card" id="sec-abbr">
+      <div class="sec-header">
+        <h2>19. 常見縮寫對照表</h2>
+        <div class="sec-tags"><span class="code-tag">ABBR</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <ul>
+            <li><strong>Allo-HCT</strong>：異體造血幹細胞移植</li>
+            <li><strong>ASCR / HDT</strong>：高劑量化療暨自體幹細胞救援</li>
+            <li><strong>BsAb</strong>：雙特異性抗體 (Bispecific Antibody)</li>
+            <li><strong>cBTKi</strong>：共價 BTK 抑制劑 (Acala/Zanu/Ibru)</li>
+            <li><strong>CMR / PMR</strong>：完全 / 部分代謝緩解</li>
+            <li><strong>DA-EPOCH-R</strong>：劑量調適 EPOCH + Rituximab</li>
+          </ul>
+        </div>
+        <div class="box">
+          <ul>
+            <li><strong>DEL / DHL / THL</strong>：雙表現 / 雙打擊 / 三打擊淋巴瘤</li>
+            <li><strong>EMZL / NMZL / SMZL</strong>：結外 / 淋巴結 / 脾臟邊緣區淋巴瘤</li>
+            <li><strong>ISRT</strong>：受累部位放射治療</li>
+            <li><strong>MGPT</strong>：多基因套組檢測 (原 NGS panel)</li>
+            <li><strong>MGZL</strong>：縱膈腔灰區淋巴瘤</li>
+            <li><strong>PBL / PEL</strong>：漿母細胞 / 原發滲出性淋巴瘤</li>
+          </ul>
+        </div>
+        <div class="box">
+          <ul>
+            <li><strong>POD24</strong>：初治後 24 個月內疾病進展</li>
+            <li><strong>Pola-R-CHP</strong>：Polatuzumab + R + CHP</li>
+            <li><strong>R²</strong>：Lenalidomide + Rituximab</li>
+            <li><strong>RIS</strong>：調降免疫抑制劑 (PTLD)</li>
+            <li><strong>TLS</strong>：腫瘤溶解症候群</li>
+            <li><strong>uMRD6 / dMRD6</strong>：&lt;10⁻⁶ 未檢出 / &gt;10⁻⁶ 可檢出 MRD</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      資料來源：NCCN Clinical Practice Guidelines in Oncology: B-Cell Lymphomas, Version 4.2026 (May 20, 2026)。<br>
+      本網站僅供醫療專業人員學習與快速查閱使用，實際臨床決策請依原始 NCCN 指引、病人個別狀況與醫師專業判斷為準。
+    </footer>
+  </main>
+
+  <button class="top-btn" id="topBtn">↑ 頂部</button>
+
+  <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('bcell-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀️ 淺色';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('bcell-theme', 'light');
+        themeBtn.textContent = '🌙 深色';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('bcell-theme', 'dark');
+        themeBtn.textContent = '☀️ 淺色';
+      }
+    });
+
+    // Mobile Sidebar
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const closeMenu = () => { sidebar.classList.remove('open'); overlay.classList.remove('open'); };
+    menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); overlay.classList.toggle('open'); });
+    overlay.addEventListener('click', closeMenu);
+    document.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', closeMenu));
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('section');
+        parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        parent.querySelector('#' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Active Nav Highlight & Top Button
+    const sections = document.querySelectorAll('section.card');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+      let current = '';
+      sections.forEach(sec => {
+        if (sec.style.display !== 'none' && window.scrollY >= sec.offsetTop - 110) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Instant Search & Highlight
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchCount = document.getElementById('searchCount');
+    const contentRoot = document.getElementById('contentRoot');
+
+    function restoreTabs() {
+      document.querySelectorAll('section.card').forEach(sec => {
+        const activeBtn = sec.querySelector('.tab-btn.active');
+        if (!activeBtn) return;
+        sec.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const target = sec.querySelector('#' + activeBtn.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    }
+
+    function clearHighlights() {
+      contentRoot.querySelectorAll('mark.hl').forEach(m => {
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function performSearch() {
+      const q = searchInput.value.trim();
+      clearHighlights();
+      searchClear.style.display = q ? 'block' : 'none';
+      if (!q) {
+        sections.forEach(s => s.style.display = '');
+        restoreTabs();
+        searchCount.textContent = '';
+        return;
+      }
+      const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      let totalMatches = 0;
+      let firstMark = null;
+
+      sections.forEach(sec => {
+        sec.querySelectorAll('.tab-panel').forEach(p => p.classList.add('active'));
+        let secMatches = 0;
+        const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+          acceptNode: node => {
+            if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentNode.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'OPTION' || tag === 'SELECT') return NodeFilter.FILTER_REJECT;
+            return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(textNode => {
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          const str = textNode.nodeValue;
+          regex.lastIndex = 0;
+          let m;
+          while ((m = regex.exec(str)) !== null) {
+            if (m.index > lastIdx) frag.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'hl';
+            mark.textContent = m[0];
+            frag.appendChild(mark);
+            if (!firstMark) firstMark = mark;
+            secMatches++;
+            totalMatches++;
+            lastIdx = m.index + m[0].length;
+          }
+          if (lastIdx < str.length) frag.appendChild(document.createTextNode(str.slice(lastIdx)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        sec.style.display = secMatches > 0 ? '' : 'none';
+      });
+
+      searchCount.textContent = totalMatches > 0 ? `${totalMatches} 筆符合` : '無符合結果';
+      if (firstMark) firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    let debounce;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(performSearch, 180);
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      performSearch();
+      searchInput.focus();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        performSearch();
+        searchInput.blur();
+      }
+    });
+
+    // --- Clinical Calculators ---
+    function updateDLBCL() {
+      const age = +document.getElementById('dl-age').value;
+      const ldh = +document.getElementById('dl-ldh').value;
+      const ps = +document.getElementById('dl-ps').value;
+      const stage = +document.getElementById('dl-stage').value;
+      const en = +document.getElementById('dl-en').value;
+      const highEn = +document.getElementById('dl-high-en').value;
+      const ka = +document.getElementById('dl-ka').value;
+      const site = +document.getElementById('dl-site').value;
+
+      // IPI (0-5)
+      const ipi = (age >= 2 ? 1 : 0) + (ldh >= 1 ? 1 : 0) + ps + (stage === 3 ? 1 : 0) + en;
+      const ipiRisk = ipi <= 1 ? ['Low 低風險', 'ok'] : ipi === 2 ? ['Low-Int 中低風險', 'info'] : ipi === 3 ? ['High-Int 中高風險', 'warn'] : ['High 高風險', 'danger'];
+
+      // NCCN-IPI (0-8)
+      const nccnIpi = age + ldh + ps + (stage === 3 ? 1 : 0) + highEn;
+      const nccnRisk = nccnIpi <= 1 ? ['Low 低風險', 'ok'] : nccnIpi <= 3 ? ['Low-Int 中低風險', 'info'] : nccnIpi <= 5 ? ['High-Int 中高風險', 'warn'] : ['High 高風險', 'danger'];
+
+      // smIPI (Stage I-II only)
+      const smIpi = (age >= 2 ? 1 : 0) + (ldh >= 1 ? 1 : 0) + ps + (stage === 2 ? 1 : 0);
+      const smHtml = stage < 3
+        ? `<div class="res-card ${smIpi <= 1 ? 'ok' : 'warn'}"><div class="res-title">smIPI (局限期 I–II)</div><div class="res-val">${smIpi} 分</div><div class="res-desc">${smIpi <= 1 ? 'Low (0–1)：非大腫塊可考慮 R-CHOP×4' : 'High (≥2)：視同進展期 6 療程 / Pola-R-CHP'}</div></div>`
+        : `<div class="res-card"><div class="res-title">smIPI (局限期專用)</div><div class="res-val">N/A</div><div class="res-desc">目前為 Stage III–IV，請看 IPI / NCCN-IPI</div></div>`;
+
+      // CNS-IPI (0-6)
+      const cnsIpi = ipi + ka;
+      const cnsHigh = cnsIpi >= 4 || ka === 1 || site === 1;
+      const cnsCls = cnsHigh ? 'danger' : cnsIpi >= 2 ? 'warn' : 'ok';
+      const cnsText = cnsHigh
+        ? '高風險：建議 CNS 預防 (HD-MTX / IT)'
+        : cnsIpi >= 2 ? '中風險 (2–3 分)：視臨床評估' : '低風險 (0–1 分)：常規不需 CNS 預防';
+
+      document.getElementById('dl-results').innerHTML = `
+        <div class="res-card ${ipiRisk[1]}"><div class="res-title">標準 IPI (0–5)</div><div class="res-val">${ipi} 分 — ${ipiRisk[0]}</div><div class="res-desc">${ipi >= 2 ? 'IPI ≥2 符合 Pola-R-CHP (Cat 1) 適應症' : 'IPI 0–1 優先考慮標準 R-CHOP'}</div></div>
+        <div class="res-card ${nccnRisk[1]}"><div class="res-title">NCCN-IPI (0–8)</div><div class="res-val">${nccnIpi} 分 — ${nccnRisk[0]}</div><div class="res-desc">較標準 IPI 更精準區分極高風險族群</div></div>
+        ${smHtml}
+        <div class="res-card ${cnsCls}"><div class="res-title">CNS-IPI (0–6)</div><div class="res-val">${cnsIpi} 分</div><div class="res-desc">${cnsText}</div></div>
+      `;
+    }
+    ['dl-age','dl-ldh','dl-ps','dl-stage','dl-en','dl-high-en','dl-ka','dl-site'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updateDLBCL);
+    });
+    updateDLBCL();
+
+    function updateFL() {
+      const flipi = document.querySelectorAll('.flipi-cb:checked').length;
+      const gelf = document.querySelectorAll('.gelf-cb:checked').length;
+      const fRisk = flipi <= 1 ? ['Low 低風險', 'ok'] : flipi === 2 ? ['Intermediate 中風險', 'warn'] : ['High 高風險', 'danger'];
+      document.getElementById('fl-results').innerHTML = `
+        <div class="res-card ${fRisk[1]}"><div class="res-title">FLIPI-1 評分 (0–5)</div><div class="res-val">${flipi} 分 — ${fRisk[0]}</div><div class="res-desc">0–1 低風險 | 2 中風險 | ≥3 高風險</div></div>
+        <div class="res-card ${gelf > 0 ? 'danger' : 'ok'}"><div class="res-title">GELF 治療適應症 (${gelf}/7 項)</div><div class="res-val">${gelf > 0 ? '符合治療適應症' : '無治療適應症'}</div><div class="res-desc">${gelf > 0 ? '屬高腫瘤負荷，建議啟動全身性治療 (FOLL-B)' : 'Stage III–IV 建議主動監測 Active Surveillance (Cat 1)'}</div></div>
+      `;
+    }
+    document.querySelectorAll('.flipi-cb, .gelf-cb').forEach(cb => cb.addEventListener('change', updateFL));
+    updateFL();
+
+    function updateDeauville() {
+      const v = document.getElementById('dv-score').value;
+      const map = {
+        '1': ['ok', 'PET 陰性 — 完全代謝緩解 (CMR)', '無殘餘活性，預後極佳。'],
+        '2': ['ok', 'PET 陰性 — 完全代謝緩解 (CMR)', '攝取 ≤ 縱膈腔血池，視為陰性。'],
+        '3': ['ok', 'PET 陰性 — 完全代謝緩解 (CMR)', '攝取介於縱膈腔與肝臟之間，標準治療下視為完全緩解。'],
+        '4': ['warn', 'PET 陽性 — 需比較基準判斷 PR / SD / PD', '期中評估若攝取下降屬有效 (PR)；治療結束屬殘餘病灶，建議切片或鞏固放療。'],
+        '5': ['danger', 'PET 陽性 — 顯著高攝取或新病灶', '高度懷疑未緩解或疾病進展，需切片確認並評估二線/救援治療。'],
+        'X': ['info', '非淋巴瘤相關攝取', '如發炎、感染、棕色脂肪或胸腺反彈，應臨床追蹤而非判定進展。']
+      };
+      const [cls, title, desc] = map[v];
+      document.getElementById('dv-results').innerHTML = `
+        <div class="res-card ${cls}"><div class="res-title">Deauville 5-PS = ${v}</div><div class="res-val">${title}</div><div class="res-desc">${desc}</div></div>
+      `;
+    }
+    document.getElementById('dv-score').addEventListener('change', updateDeauville);
+    updateDeauville();
+  </script>
+</body>
+</html>
