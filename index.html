@@ -514,6 +514,129 @@
       box-shadow: var(--shadow);
       z-index: 95;
     }
+    /* NCCN Original Table Screenshots & Lightbox */
+    .nccn-details {
+      margin: 16px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .nccn-details summary {
+      cursor: pointer;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+      list-style: none;
+    }
+    .nccn-details summary::-webkit-details-marker { display: none; }
+    .nccn-details summary:hover { background: var(--primary-light); }
+    .nccn-hint {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nccn-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .nccn-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .nccn-cap {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nccn-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: opacity .15s;
+    }
+    .nccn-img:hover { opacity: 0.94; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 28, 0.88);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f8fafc;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .lb-title { font-size: 14px; font-weight: 600; }
+    .lb-actions { display: flex; gap: 8px; }
+    .lb-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.26); }
+    .lb-stage {
+      width: 100%;
+      max-width: 1400px;
+      max-height: calc(100vh - 82px);
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      border-radius: 8px;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 86px);
+      width: auto;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .lb-stage img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: 1550px;
+      cursor: zoom-out;
+    }
+
     footer {
       text-align: center;
       color: var(--text-muted);
@@ -913,6 +1036,27 @@
           </tbody>
         </table>
       </div>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📋 NCCN 原表截圖 — FOLL-B (1–3 of 6) 濾泡性淋巴瘤藥物處方</span>
+          <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>FOLL-B (1 of 6) — First-Line Therapy (一線治療與維持)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/foll-b-1.png" alt="NCCN FOLL-B 1 of 6 First-Line Therapy" loading="lazy" />
+          </figure>
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>FOLL-B (2 of 6) — Second-Line Therapy (二線治療)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/foll-b-2.png" alt="NCCN FOLL-B 2 of 6 Second-Line Therapy" loading="lazy" />
+          </figure>
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>FOLL-B (3 of 6) — Third-Line &amp; Subsequent Therapy (三線與後續)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/foll-b-3.png" alt="NCCN FOLL-B 3 of 6 Third-Line Therapy" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 5. Marginal Zone Lymphomas -->
@@ -996,6 +1140,27 @@
             </tbody>
           </table>
         </div>
+
+        <details class="nccn-details" open>
+          <summary>
+            <span>📋 NCCN 原表截圖 — MZL-A (1–3 of 4) 邊緣區淋巴瘤藥物處方</span>
+            <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>MZL-A (1 of 4) — First-Line Therapy (一線治療)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/mzl-a-1.png" alt="NCCN MZL-A 1 of 4 First-Line Therapy" loading="lazy" />
+            </figure>
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>MZL-A (2 of 4) — Second-Line &amp; Subsequent Therapy (二線治療)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/mzl-a-2.png" alt="NCCN MZL-A 2 of 4 Second-Line Therapy" loading="lazy" />
+            </figure>
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>MZL-A (3 of 4) — Third-Line &amp; Subsequent Therapy (三線與後續)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/mzl-a-3.png" alt="NCCN MZL-A 3 of 4 Third-Line Therapy" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1039,6 +1204,19 @@
             </ul>
           </li>
         </ul>
+
+        <details class="nccn-details" open>
+          <summary>
+            <span>📋 NCCN 原表截圖 — MANT-A (1 of 5) 被套細胞淋巴瘤一線誘導處方</span>
+            <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>MANT-A (1 of 5) — First-Line Induction Therapy (含 TP53 突變型)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/mant-a-1.png" alt="NCCN MANT-A 1 of 5 First-Line Therapy" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div class="tab-panel" id="mcl-mut">
@@ -1092,6 +1270,19 @@
             </tbody>
           </table>
         </div>
+
+        <details class="nccn-details" open>
+          <summary>
+            <span>📋 NCCN 原表截圖 — MANT-A (2 of 5) 維持與復發/難治處方 (含 v4.2026 Sonrotoclax)</span>
+            <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>MANT-A (2 of 5) — Maintenance, 2L &amp; 3L+ Therapy</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/mant-a-2.png" alt="NCCN MANT-A 2 of 5 Maintenance and R/R Therapy" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1143,6 +1334,19 @@
             </tbody>
           </table>
         </div>
+
+        <details class="nccn-details" open>
+          <summary>
+            <span>📋 NCCN 原表截圖 — BCEL-C (1 of 7) DLBCL 一線治療與 CNS 處方</span>
+            <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>BCEL-C (1 of 7) — First-Line Therapy &amp; Concurrent CNS Disease</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/bcel-c-1.png" alt="NCCN BCEL-C 1 of 7 First-Line Therapy" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div class="tab-panel" id="dl-rr-early">
@@ -1175,6 +1379,19 @@
             </ul>
           </div>
         </div>
+
+        <details class="nccn-details" open>
+          <summary>
+            <span>📋 NCCN 原表截圖 — BCEL-C (2 of 7) 二線治療 (&lt;12 個月復發 / 原發難治)</span>
+            <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>BCEL-C (2 of 7) — Second-Line Therapy (&lt;12 mo or Primary Refractory)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/bcel-c-2.png" alt="NCCN BCEL-C 2 of 7 Second-Line Early Relapse" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div class="tab-panel" id="dl-rr-late">
@@ -1188,6 +1405,23 @@
             </ul>
           </li>
         </ul>
+
+        <details class="nccn-details" open>
+          <summary>
+            <span>📋 NCCN 原表截圖 — BCEL-C (3–4 of 7) 二線 (&gt;12 個月復發) 與三線以上處方</span>
+            <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>BCEL-C (3 of 7) — Second-Line Therapy (&gt;12 mo Relapse)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/bcel-c-3.png" alt="NCCN BCEL-C 3 of 7 Second-Line Late Relapse" loading="lazy" />
+            </figure>
+            <figure class="nccn-card" style="margin:0;">
+              <figcaption class="nccn-cap"><span>BCEL-C (4 of 7) — Third-Line &amp; Subsequent Therapy (3L+)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/bcel-c-4.png" alt="NCCN BCEL-C 4 of 7 Third-Line Therapy" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div class="tab-panel" id="dl-special">
@@ -1225,6 +1459,19 @@
         </li>
         <li><strong>復發/難治 (R/R)</strong>：<strong>Pembrolizumab</strong> (KEYNOTE-170)、<strong>Nivolumab ± Brentuximab vedotin</strong> (<span class="badge b-cat2b">Cat 2B</span>, CheckMate 436)，或比照 R/R DLBCL（含 CAR-T）。</li>
       </ul>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📋 NCCN 原表截圖 — PMBL-1 原發性縱膈腔大 B 細胞淋巴瘤治療流程與處方</span>
+          <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>PMBL-1 — First-Line &amp; Relapsed/Refractory Therapy</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/pmbl-1.png" alt="NCCN PMBL-1 Therapy" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 9. HTBCEL -->
@@ -1244,6 +1491,19 @@
           </ul>
         </li>
       </ul>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📋 NCCN 原表截圖 — HTBCEL-A (1 of 2) 惰性淋巴瘤轉化藥物處方</span>
+          <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>HTBCEL-A (1 of 2) — Systemic Therapy Regimens for Histologic Transformation</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/htbcel-a-1.png" alt="NCCN HTBCEL-A 1 of 2 Regimens" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 10. HGBL -->
@@ -1270,6 +1530,19 @@
           </ul>
         </div>
       </div>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📋 NCCN 原表截圖 — HGBL-1 高度惡性 B 細胞淋巴瘤分類與處方</span>
+          <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>HGBL-1 — Classification &amp; Treatment Options</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/hgbl-1.png" alt="NCCN HGBL-1 Treatment Options" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 11. Burkitt Lymphoma -->
@@ -1290,6 +1563,23 @@
         <li><strong>≥60 歲</strong>：低風險用 DA-EPOCH-RR；高風險用 DA-EPOCH-R ×6 + 密集 IT MTX（活動性 CSF 侵犯：每週 2 次×4 週 → 每週 1 次×6 週 → 每月 1 次×6 個月）。</li>
         <li><strong>復發/難治</strong>：&gt;6–18 個月復發 → 臨床試驗或 2L（DA-EPOCH-R、R-ICE、R-IVAC、HD-AraC+R、R-GDP、<strong>Glofitamab + Polatuzumab 作為 Allo-HCT 橋接</strong> <span class="badge b-new">2026 新增</span>）→ 達 CR/PR 行 HDT/ASCR 或 Allo-HCT。&lt;6 個月復發預後極差，以臨床試驗或緩解性治療為主。</li>
       </ul>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📋 NCCN 原表截圖 — BURK-A (1–2 of 3) 柏基特氏淋巴瘤誘導與二線處方</span>
+          <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>BURK-A (1 of 3) — Induction Therapy by Age &amp; Risk</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/burk-a-1.png" alt="NCCN BURK-A 1 of 3 Induction Therapy" loading="lazy" />
+          </figure>
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>BURK-A (2 of 3) — Second-Line Therapy &amp; Footnotes</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/burk-a-2.png" alt="NCCN BURK-A 2 of 3 Second-Line Therapy" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 12. HIV-Related -->
@@ -1307,6 +1597,23 @@
         <li><strong>漿母細胞淋巴瘤 Plasmablastic Lymphoma (PBL)</strong>（亦適用 HIV 陰性 PBL；CD20-, EBV+, CHOP 不足）：<span class="badge b-pref">Preferred</span> <strong>DA-EPOCH</strong> 或 <strong>EPOCH + Daratumumab</strong> <span class="badge b-new">2026 新增</span>；高風險 (aaIPI &gt;2, MYC+, TP53 del) CR1 考慮 HDT/ASCR，局限期考慮鞏固 ISRT。</li>
         <li><strong>HIV 原發 CNS 淋巴瘤</strong>：立即啟動 ART + HD-MTX（即使 HIV 控制不佳或體能邊緣）；不適合全身性化療者採單獨放療。</li>
       </ul>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📋 NCCN 原表截圖 — HIVLYM-A &amp; HIVLYM-B 藥物處方與 CD4 劑量調適表</span>
+          <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>HIVLYM-A (1 of 2) — Suggested Treatment Regimens (BL / DLBCL / PBL)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/hivlym-a-1.png" alt="NCCN HIVLYM-A 1 of 2 Regimens" loading="lazy" />
+          </figure>
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>HIVLYM-B — EPOCH + Rituximab Dose Adjustments by CD4 Count</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/hivlym-b.png" alt="NCCN HIVLYM-B EPOCH Dose Adjustments" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 13. Lymphoblastic Lymphoma -->
@@ -1341,6 +1648,19 @@
         </li>
         <li><strong>原發 CNS PTLD</strong>：HD-MTX（注意腎功能；替代用 Ara-C）+ Rituximab。CHL 型與 T 細胞型 PTLD 分別比照 HL 與 T 細胞淋巴瘤指引。</li>
       </ul>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📋 NCCN 原表截圖 — PTLD-A 移植後淋巴增生性疾病藥物處方</span>
+          <span class="nccn-hint">點擊原圖可放大檢視 · 點此收合/展開</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card" style="margin:0;">
+            <figcaption class="nccn-cap"><span>PTLD-A — Suggested Treatment Regimens (Sequential &amp; Concurrent)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/ptld-a.png" alt="NCCN PTLD-A Regimens" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 15. NHODG-A IHC & Molecular -->
@@ -1506,6 +1826,20 @@
   </main>
 
   <button class="top-btn" id="topBtn">↑ 頂部</button>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="nccnLightbox" role="dialog" aria-modal="true" aria-label="NCCN 原表放大檢視">
+    <div class="lb-bar">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-actions">
+        <button class="lb-btn" id="lbZoomBtn" type="button">🔍 100% 原尺寸</button>
+        <button class="lb-btn" id="lbCloseBtn" type="button">✕ 關閉 (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+  </div>
 
   <script>
     // Theme Toggle
@@ -1738,6 +2072,43 @@
     }
     document.getElementById('dv-score').addEventListener('change', updateDeauville);
     updateDeauville();
+
+    // --- NCCN Table Image Lightbox ---
+    const lb = document.getElementById('nccnLightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbZoomBtn = document.getElementById('lbZoomBtn');
+    const lbCloseBtn = document.getElementById('lbCloseBtn');
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      lbImg.classList.remove('zoomed');
+      lbZoomBtn.textContent = '🔍 100% 原尺寸';
+      document.body.style.overflow = '';
+    }
+    function toggleZoom() {
+      const z = lbImg.classList.toggle('zoomed');
+      lbZoomBtn.textContent = z ? '↩️ 符合視窗' : '🔍 100% 原尺寸';
+    }
+    document.querySelectorAll('.nccn-img').forEach(img => {
+      img.addEventListener('click', () => {
+        const cap = img.closest('figure')?.querySelector('.nccn-cap span')?.textContent || img.alt;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = cap;
+        lbImg.classList.remove('zoomed');
+        lbZoomBtn.textContent = '🔍 100% 原尺寸';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    lbImg.addEventListener('click', toggleZoom);
+    lbZoomBtn.addEventListener('click', toggleZoom);
+    lbCloseBtn.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+    });
   </script>
 </body>
 </html>
